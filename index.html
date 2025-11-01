@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lake Sampaloc - San Pablo City, Philippines</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary-color: #1e6f5c;
+            --secondary-color: #4a90a4;
+            --accent-color: #f4a261;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+        }
+        
+        .navbar {
+            background-color: var(--primary-color) !important;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .navbar-brand, .nav-link {
+            color: white !important;
+        }
+        
+        .nav-link:hover {
+            color: var(--accent-color) !important;
+        }
+        
+        .hero-section {
+            background-image: url('sampaloc.png');
+            background-size: cover;
+            background-position: center center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 180px 0;
+            margin-bottom: 60px;
+            position: relative;
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(30, 111, 92, 0.45) 0%, rgba(74, 144, 164, 0.45) 100%);
+            z-index: 1;
+        }
+        
+        .hero-section .container {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-section h1 {
+            font-size: 4.5rem;
+            font-weight: 800;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+        }
+        
+        .hero-section .lead {
+            font-size: 1.5rem;
+            font-weight: 400;
+            margin-bottom: 15px;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.3);
+            opacity: 0.95;
+        }
+        
+        .hero-section p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.3);
+        }
+        
+        .section-title {
+            color: var(--primary-color);
+            font-weight: 700;
+            margin-bottom: 50px;
+            position: relative;
+            padding-bottom: 20px;
+            font-size: 2.5rem;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent-color);
+        }
+        
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        
+        .card-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        .stats-box {
+            background: linear-gradient(180deg, #1e6f5c 0%, #4a90a4 100%);
+            color: white;
+            padding: 50px 30px;
+            border-radius: 20px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            min-height: 220px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .stats-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+        }
+        
+        .stats-box .card-icon {
+            font-size: 4rem;
+            color: white;
+            margin-bottom: 20px;
+            opacity: 0.95;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .stats-box .card-icon svg {
+            width: 60px;
+            height: 40px;
+        }
+        
+        .stats-box h3 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: white;
+            line-height: 1.2;
+        }
+        
+        .stats-box p {
+            font-size: 1.1rem;
+            color: white;
+            margin: 0;
+            font-weight: 400;
+            opacity: 0.95;
+        }
+        
+        .threats-section {
+            background-color: #f8f9fa;
+            padding: 80px 0;
+        }
+        
+        .alert-custom {
+            border-left: 5px solid var(--accent-color);
+            border-radius: 10px;
+            background-color: #fff3cd;
+        }
+        
+        .footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 40px 0;
+            margin-top: 60px;
+        }
+        
+        .footer a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer a:hover {
+            color: var(--accent-color);
+        }
+        
+        .biodiversity-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            margin-bottom: 10px;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            transition: background-color 0.3s ease;
+        }
+        
+        .biodiversity-item:hover {
+            background-color: #e9ecef;
+        }
+        
+        .biodiversity-item i {
+            color: var(--primary-color);
+            margin-right: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .discover-section {
+            padding: 100px 0;
+            background-color: #ffffff;
+        }
+        
+        .discover-section .section-title {
+            margin-bottom: 20px;
+        }
+        
+        .discover-section p.text-muted {
+            font-size: 1.1rem;
+            margin-bottom: 50px;
+            color: #6c757d;
+        }
+        
+        .discover-card {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%;
+            background: white;
+        }
+        
+        .discover-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        
+        .discover-card-img {
+            width: 100%;
+            height: 280px;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .discover-card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .discover-card-img img[alt="Fishing"] {
+            object-position: center 90%;
+        }
+        
+        .discover-card-img i {
+            color: white;
+            font-size: 5rem;
+            z-index: 1;
+            position: relative;
+            display: none;
+        }
+        
+        .discover-card:hover .discover-card-img img {
+            transform: scale(1.1);
+        }
+        
+        .discover-card:hover .discover-card-img {
+            transform: scale(1.02);
+        }
+        
+        .discover-card-body {
+            padding: 30px;
+        }
+        
+        .discover-card-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .discover-card-text {
+            color: #555;
+            font-size: 1rem;
+            line-height: 1.7;
+            margin: 0;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 120px 0;
+                min-height: 70vh;
+                background-attachment: scroll;
+                background-size: cover;
+            }
+            
+            .hero-section h1 {
+                font-size: 2.8rem;
+                letter-spacing: 2px;
+            }
+            
+            .hero-section .lead {
+                font-size: 1.2rem;
+            }
+            
+            .hero-section p {
+                font-size: 1rem;
+            }
+            
+            .discover-section {
+                padding: 60px 0;
+            }
+            
+            .discover-card-img {
+                height: 220px;
+                font-size: 4rem;
+            }
+            
+            .discover-card-body {
+                padding: 25px;
+            }
+            
+            .stats-box {
+                padding: 40px 20px;
+                min-height: 200px;
+            }
+            
+            .stats-box h3 {
+                font-size: 2.5rem;
+            }
+            
+            .stats-box .card-icon {
+                font-size: 3.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#home">
+                <i class="bi bi-water"></i> Lake Sampaloc
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#discover">Discover</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#biodiversity">Biodiversity</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#communities">Communities</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#threats">Threats</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-10 mx-auto text-center">
+                    <h1>LAKE SAMPALOC</h1>
+                    <p class="lead">The Largest and Most Famous of San Pablo's Seven Crater Lakes</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-5" style="padding-top: 100px;">
+        <div class="container">
+            <h2 class="section-title text-center">About Lake Sampaloc</h2>
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <p class="lead text-center mb-5">
+                        Lake Sampaloc is one of seven interconnected crater lakes in the Province of Laguna, 
+                        70 kilometers southeast of Metro Manila. It is the biggest and the most famous of the 
+                        seven lakes, located in the heart of San Pablo City.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="row mb-5 g-4">
+                <div class="col-md-4 d-flex">
+                    <div class="stats-box w-100">
+                        <i class="bi bi-rulers card-icon"></i>
+                        <h3>104 ha</h3>
+                        <p>Total Area</p>
+                    </div>
+                </div>
+                <div class="col-md-4 d-flex">
+                    <div class="stats-box w-100">
+                        <div class="card-icon">
+                            <svg width="60" height="40" viewBox="0 0 60 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M5 25 Q15 15, 25 25 T45 25" stroke="white" stroke-width="3" fill="none" stroke-linecap="round"/>
+                                <path d="M5 30 Q15 20, 25 30 T45 30" stroke="white" stroke-width="3" fill="none" stroke-linecap="round"/>
+                                <path d="M5 35 Q15 25, 25 35 T45 35" stroke="white" stroke-width="3" fill="none" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <h3>27 m</h3>
+                        <p>Maximum Depth</p>
+                    </div>
+                </div>
+                <div class="col-md-4 d-flex">
+                    <div class="stats-box w-100">
+                        <i class="bi bi-arrows-expand card-icon"></i>
+                        <h3>1.2 km</h3>
+                        <p>Width</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <div class="text-center mb-3">
+                                <i class="bi bi-geo-alt-fill card-icon"></i>
+                            </div>
+                            <h4 class="card-title text-center">Location</h4>
+                            <p class="card-text">
+                                Located in San Pablo City, Laguna Province, approximately 70 kilometers 
+                                southeast of Metro Manila. The lake is situated in the heart of the city, 
+                                making it easily accessible to visitors and locals alike.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <div class="text-center mb-3">
+                                <i class="bi bi-star-fill card-icon"></i>
+                            </div>
+                            <h4 class="card-title text-center">What Makes It Special</h4>
+                            <p class="card-text">
+                                Sampaloc Lake is the largest among San Pablo's Seven Crater Lakes 
+                                (Bunot, Palakpakin, Mohicap, Yambo, Pandin, Calibato, and Sampaloc). 
+                                It is considered one of the prime tourist spots in the country, 
+                                attracting visitors from all over the Philippines.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- What to Discover Section -->
+    <section id="discover" class="discover-section">
+        <div class="container">
+            <h2 class="section-title text-center">What to Discover</h2>
+            <p class="text-center text-muted mb-5" style="font-size: 1.15rem;">Curated picks around Lake Sampaloc and San Pablo City</p>
+            
+            <div class="row g-4">
+                <!-- Card 1: THE SEVEN LAKES -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="discover-card">
+                        <div class="discover-card-img">
+                            <img src="sevenLakes.jpg" alt="The Seven Lakes">
+                        </div>
+                        <div class="discover-card-body">
+                            <h5 class="discover-card-title">THE SEVEN LAKES</h5>
+                            <p class="discover-card-text">
+                                Explore all seven interconnected crater lakes of San Pablo: Bunot, Palakpakin, Mohicap, Yambo, Pandin, Calibato, and Sampaloc—each with unique charm and natural beauty.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Card 2: FISHING -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="discover-card">
+                        <div class="discover-card-img">
+                            <img src="fishing.jpg" alt="Fishing">
+                        </div>
+                        <div class="discover-card-body">
+                            <h5 class="discover-card-title">FISHING</h5>
+                            <p class="discover-card-text">
+                                Experience freshwater fishing with catfish, mudfish, tilapia, and shrimp. Visit local fish ponds to learn about aquaculture and support local fishing communities.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Card 3: VIEWPOINT -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="discover-card">
+                        <div class="discover-card-img">
+                            <img src="viewpoint.webp" alt="Viewpoint">
+                        </div>
+                        <div class="discover-card-body">
+                            <h5 class="discover-card-title">VIEWPOINT</h5>
+                            <p class="discover-card-text">
+                                Scenic viewpoints around the lake offering panoramic views of the crater lake, perfect for sunrise and sunset photography with the surrounding cityscape.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Card 4: RESTAURANTS -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="discover-card">
+                        <div class="discover-card-img">
+                            <img src="restaurant.webp" alt="Restaurants">
+                        </div>
+                        <div class="discover-card-body">
+                            <h5 class="discover-card-title">RESTAURANTS</h5>
+                            <p class="discover-card-text">
+                                Lakeside dining experiences with fresh tilapia and local Filipino cuisine. Enjoy meals with a view at restaurants surrounding the lake area in San Pablo City.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Card 5: ACTIVITIES -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="discover-card">
+                        <div class="discover-card-img">
+                            <img src="activities.png" alt="Activities">
+                        </div>
+                        <div class="discover-card-body">
+                            <h5 class="discover-card-title">ACTIVITIES</h5>
+                            <p class="discover-card-text">
+                                Boating, lakeside walks, and recreational activities around the lake. Explore the promenade, enjoy peaceful moments by the water, and experience local community life.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Card 6: CULTURE -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="discover-card">
+                        <div class="discover-card-img">
+                            <img src="culture.jpg" alt="Culture">
+                        </div>
+                        <div class="discover-card-body">
+                            <h5 class="discover-card-title">CULTURE</h5>
+                            <p class="discover-card-text">
+                                Discover San Pablo City's rich heritage as the "City of Seven Lakes." Learn about local traditions, festivals, and the community's connection to these natural wonders.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Biodiversity Section -->
+    <section id="biodiversity" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title text-center">Biodiversity</h2>
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <p class="text-center mb-5">
+                        Lake Sampaloc is home to a diverse range of freshwater species and supports 
+                        local aquaculture activities that contribute to the livelihood of the community.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h4 class="card-title mb-4">
+                                <i class="bi bi-fish text-primary"></i> Freshwater Species
+                            </h4>
+                            <div class="biodiversity-item">
+                                <i class="bi bi-circle-fill"></i>
+                                <span>Catfish</span>
+                            </div>
+                            <div class="biodiversity-item">
+                                <i class="bi bi-circle-fill"></i>
+                                <span>Mudfish</span>
+                            </div>
+                            <div class="biodiversity-item">
+                                <i class="bi bi-circle-fill"></i>
+                                <span>Tilapia</span>
+                            </div>
+                            <div class="biodiversity-item">
+                                <i class="bi bi-circle-fill"></i>
+                                <span>Shrimp</span>
+                            </div>
+                            <div class="biodiversity-item">
+                                <i class="bi bi-circle-fill"></i>
+                                <span>Ayungin</span>
+                            </div>
+                            <div class="biodiversity-item">
+                                <i class="bi bi-circle-fill"></i>
+                                <span>Dulong</span>
+                            </div>
+                            <div class="biodiversity-item">
+                                <i class="bi bi-circle-fill"></i>
+                                <span>Snails</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h4 class="card-title mb-4">
+                                <i class="bi bi-building text-primary"></i> Aquaculture
+                            </h4>
+                            <p class="card-text">
+                                The lake features many fish ponds that serve as important sources of income 
+                                for the inhabitants of San Pablo City, Laguna. Local fish farmers breed 
+                                various types of tilapia and shrimp, contributing to both the local economy 
+                                and food security of the region.
+                            </p>
+                            <p class="card-text">
+                                This aquaculture activity supports hundreds of families in the area, making 
+                                Lake Sampaloc not just a natural wonder, but also a vital economic resource 
+                                for the community.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Local Communities Section -->
+    <section id="communities" class="py-5">
+        <div class="container">
+            <h2 class="section-title text-center">Local Communities</h2>
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="card">
+                        <div class="card-body p-5 text-center">
+                            <i class="bi bi-people-fill card-icon"></i>
+                            <h4 class="card-title mb-4">San Pablo City Region</h4>
+                            <p class="card-text lead">
+                                Approximately <strong>260,000 people</strong> live in the city region of 
+                                San Pablo City, causing significant impact on the lake and its surroundings.
+                            </p>
+                            <p class="card-text">
+                                The dense population around Lake Sampaloc highlights the importance of 
+                                sustainable practices and environmental protection to ensure the lake's 
+                                preservation for future generations.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Threats Section -->
+    <section id="threats" class="threats-section">
+        <div class="container">
+            <h2 class="section-title text-center">Threats & Challenges</h2>
+            <div class="row">
+                <div class="col-lg-10 mx-auto">
+                    <div class="alert alert-custom alert-warning mb-4">
+                        <h5 class="alert-heading">
+                            <i class="bi bi-exclamation-triangle-fill"></i> Threatened Lake of the Year 2014
+                        </h5>
+                        <p class="mb-0">
+                            The Living Lakes Network awarded Lake Sampaloc as <strong>Threatened Lake of the Year in 2014</strong>, 
+                            recognizing the urgent need for conservation efforts.
+                        </p>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <i class="bi bi-droplet-half card-icon"></i>
+                                    <h5 class="card-title">Water Quality Deterioration</h5>
+                                    <p class="card-text">
+                                        Excessive fish feed has raised nutrient levels in Lake Sampaloc, 
+                                        while the proliferation of farmed fish and growing algae has led 
+                                        to a decline in dissolved oxygen content. This has caused significant 
+                                        deterioration in water quality over recent years.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <i class="bi bi-house-x card-icon"></i>
+                                    <h5 class="card-title">Illegal Construction & Pollution</h5>
+                                    <p class="card-text">
+                                        Human activities, including the construction of illegal buildings 
+                                        along the shore (such as restaurants and nightclubs), have contributed 
+                                        to increased pollution. Waste and untreated wastewater are discharged 
+                                        directly into the lake.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card mt-4">
+                        <div class="card-body">
+                            <i class="bi bi-info-circle-fill card-icon"></i>
+                            <h5 class="card-title">Limited Self-Purification Capacity</h5>
+                            <p class="card-text">
+                                As a standing water body, Lake Sampaloc lacks the capacity to counteract 
+                                ongoing pollution naturally. Without proper intervention and sustainable 
+                                management practices, the lake's ecosystem continues to face significant challenges.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 mb-4 mb-md-0">
+                    <h5><i class="bi bi-water"></i> Lake Sampaloc</h5>
+                    <p>
+                        The largest and most famous of San Pablo's Seven Crater Lakes, 
+                        located in Laguna Province, Philippines.
+                    </p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#home"><i class="bi bi-house"></i> Home</a></li>
+                        <li><a href="#about"><i class="bi bi-info-circle"></i> About</a></li>
+                        <li><a href="#discover"><i class="bi bi-compass"></i> Discover</a></li>
+                        <li><a href="#biodiversity"><i class="bi bi-fish"></i> Biodiversity</a></li>
+                        <li><a href="#communities"><i class="bi bi-people"></i> Communities</a></li>
+                        <li><a href="#threats"><i class="bi bi-exclamation-triangle"></i> Threats</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="bg-white my-4">
+            <div class="row">
+                <div class="col-md-12 text-center">
+                    <p class="mb-0">
+                        &copy; 2024 Lake Sampaloc Information Website. 
+                        Information sourced from <a href="https://livinglakes.org/lake-sampaloc/" target="_blank">Living Lakes Network</a>.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
